@@ -66,3 +66,9 @@ the end, because there the wrap-up is the work.
 
 A project that seems to need its own settings is a shape this table is
 missing. Add the row here; context folders hold project data only.
+
+## Rejected
+
+- A mismatch stop on Lookup and Question: the reads that reveal the
+  rule, the weighing and the extra round trip cost more than a two-file
+  answer saves on the wrong model.

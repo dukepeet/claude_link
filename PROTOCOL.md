@@ -366,3 +366,12 @@ later, do not carry it as something to finish. The pull covers it on its own,
 so there is no outstanding item and nothing for either of you to remember. A
 local write that did not happen is not a loose end; it is an optimisation that
 was not available.
+
+## Rejected
+
+- Chats outside any project as the default, so one thread reads and
+  writes every folder: any thread can already read every folder, and a
+  thread with no folder needs the user's word for each write, where a
+  project thread needs it only outside its own.
+- A README per project listing which file owns what: the files say it
+  themselves (*A file says what it owns*); a list would be a second copy.
