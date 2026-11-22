@@ -106,6 +106,11 @@ everywhere it applies; a value from one piece of work — one Set, one
 session, one purchase — belongs to that work's record. What can be read on
 demand from a tool or its documentation isn't restated.
 
+**A file says what it owns.** Its opening lines name the scope it holds
+and, where a neighbour is easily confused with it, what belongs to that
+neighbour instead. A thread placing a fact reads those lines in the
+candidate files first.
+
 **Record what a successor could not get back.** A line earns its place
 when a later thread, without it, would decide wrongly or redo real work.
 Not when it would only have to look, or ask the user one question. So
