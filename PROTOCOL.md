@@ -184,7 +184,9 @@ messages, below), never as `context dump <date>`.
    the push. A copy you read earlier in the thread does not count.
 3. Push full final content. Holding only part of a file, say so and skip it.
 4. Once the user has agreed, use `push_files` — one commit, no blob SHA needed
-   for overwrites. Message: a subject line (see Commit messages, below), then
+   for overwrites. A thread holding a fresh clone may commit and push with
+   git instead; the commit rules and the diff read stay the same. Message: a
+   subject line (see Commit messages, below), then
    one line per fact file the commit changes, naming where the finding behind
    it is. In a project that keeps journals that is the journal entry —
    `rig/live-behaviour.md ← learning/rounds/round-01/!journal.md 1x01`; with
