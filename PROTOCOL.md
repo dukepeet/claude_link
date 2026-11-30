@@ -43,6 +43,11 @@ A thread outside any project has no folder. It may read anything, writes
 nothing on its own, and gives what it finds to the user to carry to the
 owning project.
 
+Its first reply checks the first prompt for one project's work — a term, a
+file or an event that belongs to a project's folder. Where it finds one, it
+says so and suggests moving the thread into that project, before any work
+that would need a write there.
+
 **The repo is the only store.** Context files live there, and on the user's PC
 via the pull. Never write them into the claude.ai project's knowledge: nothing
 syncs the two, so a copy there goes stale the moment the repo moves on, and it
@@ -264,8 +269,10 @@ earlier turn — the user often switches ahead of the flag, and a flag raised
 from a stale reading wastes a turn. Then end the turn without starting the
 work: no analysis, no draft, nothing the user would discard after switching.
 A model change applies from the next response, so an answer produced on the
-wrong model is exactly the cost the check exists to prevent. Carry on once
-they have switched or said to stay.
+wrong model is exactly the cost the check exists to prevent. Read whether
+they switched off the model their next message ran on, at the top of that
+turn — never wait to be told. Switched, or told to stay: carry on. Neither:
+say so in one line and stop again.
 
 **An earlier turn's reading stands.** Each response runs on whatever the
 selector held when it was sent, and a switch between turns is invisible to
@@ -278,7 +285,7 @@ don't retract or correct the earlier line.
 mid-thread. Raise the matching suggestion in the turn the trigger occurs,
 in the same shape and before the work it concerns — not after it, and not
 in a wrap-up: model and effort changes apply from the next response, so a
-suggestion raised late buys nothing.
+suggestion raised late buys nothing. The switch is read the same way.
 
 If the file is missing, say so, and judge the model from the first turn's
 shape as a stopgap.
