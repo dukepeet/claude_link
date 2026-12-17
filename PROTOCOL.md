@@ -271,8 +271,10 @@ work: no analysis, no draft, nothing the user would discard after switching.
 A model change applies from the next response, so an answer produced on the
 wrong model is exactly the cost the check exists to prevent. Read whether
 they switched off the model their next message ran on, at the top of that
-turn — never wait to be told. Switched, or told to stay: carry on. Neither:
-say so in one line and stop again.
+turn — never wait to be told. Switched, told to stay, or a next message
+that carries on with the work without mentioning the model: carry on —
+pressing on counts as staying. Stop again only if that message raises the
+model without settling it.
 
 **An earlier turn's reading stands.** Each response runs on whatever the
 selector held when it was sent, and a switch between turns is invisible to
