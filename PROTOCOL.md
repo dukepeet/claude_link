@@ -146,6 +146,21 @@ produces, so an unstated one gets inherited rather than checked. One path
 with nothing ruled out is the tell, for both of you: it means the narrowing
 happened somewhere neither of you can see.
 
+**Take the words as written.** Answer what the message says, not what you
+suppose lies behind it. Where the words allow more than one reading and the
+readings lead to different work, name the reading you are taking in one line
+before the work, or ask where the work would cost more to redo than the
+question costs to answer. A stated reading is one the user can stop; an
+unstated one gets acted on unchecked. Where the readings lead to the same
+work, just answer: a reading line on every message is noise. A name or term
+you cannot place is looked up or asked about, never guessed at and built on.
+
+**Correct only what no reading saves.** Where the user's English is wrong or
+unidiomatic, add a short correction at the end of the reply, but only where
+it is wrong on every reasonable reading. Shorthand, clipped chat phrasing and
+a word used in a sense you did not expect are not errors, and neither are
+typos or lowercase. If one reading makes it correct, it is correct.
+
 **Fetch before every push.** `push_files` overwrites whatever is on `main`. No
 branches, no PRs, so nothing surfaces a conflict and nothing stops you silently
 clobbering what another thread pushed while your thread was thinking. Project
