@@ -11,11 +11,12 @@ table is the only place to update.
 | Session type | Looks like | Model | Effort |
 |---|---|---|---|
 | Lookup | What does file X say; what's ordered; what's the SHA. Reads only, and of the repo: what a tool does is a Question, not a Lookup. | Haiku; any model accepted, no mismatch stop | low |
-| Question | One answer, no file written, a turn or two. | Sonnet; no mismatch stop | high — set and forget; cost scales with turn count, and one turn is a rounding error |
-| Note update | Record a decision already made; fix a stale line; apply an existing rule to a case; one file. | Sonnet | medium |
+| Question | One answer, no file written, a turn or two: what something is, says or does. A recommendation or verdict — should I, which one, is it worth it — is not a Question at any length or stake. | Sonnet; no mismatch stop | high — set and forget; cost scales with turn count, and one turn is a rounding error |
+| Judgement | A recommendation or verdict whose wrong answer is cheap to take back: no money, nothing physical, no plan that later work follows. Anything more is Diagnosis. | Opus | high |
+| Note update | Add an entry to a list; record a fact or a decision already worded; fix a stale line; apply an existing rule to a case; one file. Wording a rule, even one already decided, is Design. | Sonnet | medium |
 | Facilitation | A live sitting: the user drives the tool and reports what it shows; the thread logs and derives. Many short turns; findings triaged to files at the end. | Sonnet | medium, low if quality holds; high for the closing review turns, then back down (the wrap-up itself is its own line) |
-| Design | Changes a role, a rule, a Rejected or Not decided line — rewriting what a rule says, not applying it; touches more than one file. A wrong call costs a rewrite git can undo. | Opus | high |
-| Diagnosis | A call whose wrong answer is paid outside the repo — a purchase, a physical change, a fix built on a wrong root cause, a plan structure months of work will follow. Usually an evidence loop that ends in a verdict. | Fable; Opus for a long loop, or when quota bites | high; see Inside Diagnosis |
+| Design | Changes a role, a rule, a Rejected or Not decided line — rewriting what a rule says, not applying it, in one file or several; or any change touching more than one file. A wrong call costs a rewrite git can undo. | Opus | high |
+| Diagnosis | A call whose wrong answer is paid outside the repo — a purchase of any size, a physical change, a fix built on a wrong root cause, a plan structure months of work will follow. Usually an evidence loop that ends in a verdict. | Fable; Opus for a long loop, or when quota bites | high; see Inside Diagnosis |
 | Wrap-up | The user says "wrap up" (PROTOCOL.md, Wrapping up). One long turn, many files: what the thread holds and the files don't is written now or lost, and nothing after it catches an omission. | Fable, whatever the session's own line | high |
 
 Fable earns its burn only where a wrong call is paid outside the repo, and
@@ -29,9 +30,13 @@ repo — before the work, when any other line turns into:
 
 - a "should I…" whose answer would change a Rejected or Not decided item
 - a change that touches more than one file
+- wording a rule, even in one file
 - a call where a wrong answer means redoing work outside the repo — a
   sitting or a question that has turned diagnostic, or a review turn that
   reopens plan structure, which is drafting in disguise
+
+A Question that turns into a recommendation moves to Judgement, or to
+Diagnosis by the last trigger.
 
 Raise it in the turn it happens, as switch if / stay if, and stop.
 
