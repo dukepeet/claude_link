@@ -11,7 +11,7 @@ table is the only place to update.
 | Session type | Looks like | Model | Effort |
 |---|---|---|---|
 | Lookup | What does file X say; what's ordered; what's the SHA. Reads only, and of the repo: what a tool does is a Question, not a Lookup. | Haiku; any model accepted, no mismatch stop | low |
-| Question | One answer, no file written, a turn or two: what something is, says or does. A recommendation or verdict — should I, which one, is it worth it — is not a Question at any length or stake. | Sonnet; no mismatch stop | high — set and forget; cost scales with turn count, and one turn is a rounding error |
+| Question | One answer, no file written, a turn or two: what something is, says or does, known or read rather than judged from evidence. A recommendation or verdict — should I, which one, is it worth it, is this an X — is not a Question at any length or stake. | Sonnet; no mismatch stop | high — set and forget; cost scales with turn count, and one turn is a rounding error |
 | Judgement | A recommendation or verdict whose wrong answer is cheap to take back: no money, nothing physical, no plan that later work follows. Anything more is Diagnosis. | Opus | high |
 | Note update | Add an entry to a list; record a fact or a decision already worded; fix a stale line; apply an existing rule to a case; one file. Wording a rule, even one already decided, is Design. | Sonnet | medium |
 | Facilitation | A live sitting: the user drives the tool and reports what it shows; the thread logs and derives. Many short turns; findings triaged to files at the end. | Sonnet | medium, low if quality holds; high for the closing review turns, then back down (the wrap-up itself is its own line) |
