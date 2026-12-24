@@ -106,6 +106,13 @@ carries a date because the date is part of what it records. The test is what
 the date is doing: dating an observation is content; dating a change to the
 file is narration.
 
+**A procedure gives the shortest path.** A fix or recovery in a context file
+holds the steps that work, in the order that ends it soonest: not the order
+they were found in, nor the attempts that failed. A failed step a successor
+would try again goes under `## Rejected`, with the reason. A warning against a
+harmful step stays where that step would be taken. A step nobody has run may
+stay, marked untried.
+
 **A file holds what its scope covers.** A reference file takes what holds
 everywhere it applies; a value from one piece of work — one Set, one
 session, one purchase — belongs to that work's record. What can be read on
