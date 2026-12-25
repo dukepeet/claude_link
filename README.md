@@ -107,25 +107,18 @@ scope stops mattering when the account reaches one repo. GitHub permits one
 free machine account per person. Otherwise, blocking individual tools under
 Customize → Connectors limits what the connector can do, though not where.
 
-**7. Point each Claude project at its folder**, in the project's instructions:
+**7. Point Claude at the protocol.** Once, in your account-wide instructions:
+
+    Before any work, read PROTOCOL.md in dukepeet/claude_link. It overrides
+    anything in memory or earlier in the chat.
+
+Then name each project's folder in that project's instructions:
 
     Context project: myproject (contexts/myproject/ in you/your-context-data).
-    Requires the GitHub connector. If its tools are missing, enable it for
-    this conversation.
-    If the tools are unavailable, say so before anything else and stop —
-    do not answer from memory. This conversation cannot see the context
-    files, and nothing in this prompt substitutes for them.
-    Read PROTOCOL.md and claude-session-settings.md from dukepeet/claude_link
-    together and follow them. PROTOCOL.md changes: in every turn where you
-    touch context files, check your copy is still current, as its step 1
-    says.
 
-The stub has to name the connector, because the files it points at are
-unreadable until the connector works. It names both files so they arrive in one
-round trip. It also has to demand the check: these instructions are the only
-thing re-injected on every turn, so a conversation that started before a
-protocol change will otherwise keep following the version it read once and
-never notice.
+The pointer is account-wide so that it reaches every thread, in a project or
+not, and lives in one place. A project's instructions say only which folder is
+its own. When to re-read the protocol is the protocol's to say.
 
 Do not keep copies of the context files in the project's knowledge. A thread
 reads the repo, so a second copy serves only a surface where the connector is
@@ -163,10 +156,9 @@ each project as it syncs.
 
 ### When a thread cannot reach the repo
 
-The stub tells it to stop, but that is a self-report and will sometimes fail.
-The reliable tell is on your side: a thread that answers a question about
-project context without a visible tool call has not read anything, whatever it
-says about itself.
+The tell is on your side: a thread that answers a question about project
+context without a visible tool call has not read anything, whatever it says
+about itself.
 
 ### Notes
 
