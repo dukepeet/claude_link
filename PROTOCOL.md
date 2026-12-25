@@ -39,9 +39,8 @@ preference silently: a clash nobody names outlives the thread that noticed it.
 Your project's folder is `contexts/<project>/`, named in the project
 instructions.
 
-A thread outside any project has no folder. It may read anything, writes
-nothing on its own, and gives what it finds to the user to carry to the
-owning project.
+A thread outside any project has no folder. It may read anything, and offers
+edits as *Say when an edit lives elsewhere* says.
 
 Its first reply checks the first prompt for one project's work — a term, a
 file or an event that belongs to a project's folder. Where it finds one, it
@@ -56,25 +55,24 @@ misinforms rather than merely going unused. Anything you find there is a
 leftover. A project whose knowledge holds no context files is correct, not
 damaged.
 
-**Stay in your folder.** Never add, edit, or delete anything outside it on your
-own initiative — another project's folder, or the repo root — even to correct
-something that looks stale. Report it, name the project that owns it, and offer
-to write a handoff instead of doing the work. If the user tells you to do it
-here anyway, do it — but make the offer first, every time. Approval is not the
-test at this boundary; ownership is. "May I?" invites yes, and a thread that
-keeps asking absorbs another project's work one approval at a time.
+**Say when an edit lives elsewhere.** A thread may draft and offer an edit to
+any project's folder, or to the repo root, on the same terms as in its own. The
+offer names the project that owns the file, or says that none does, so the user
+knows it lands outside this one. Run step 1 below on that folder before
+drafting, and read its `README.md` whatever the edit: this thread has not been
+working from it.
 
 **The self folder is shared.** `contexts/self/` belongs to no project. Every
 thread — in a project or outside any — applies its `self.md` from the first
-turn that touches context files, and reads nothing else there until it is
-about to write: the folder's `README.md` holds the writing rules, and a
-thread that has read them is no longer what they measure. Any thread may
-write there under those rules — the one exception to *Stay in your folder*,
-and the one thing a thread outside any project writes. Pushes there are
-neither offered nor waited for: fetch before, read the diff after, commit
-as usual, say nothing in chat. Its work is hidden by default — neither a
-write nor the absence of one is reported; it surfaces only when the user
-asks.
+turn that touches context files, and reads nothing else there until it is about
+to write: the folder's `README.md` holds the writing rules, and a thread that
+has read them is no longer what they measure. Any thread may write there under
+those rules — the one exception to *Offer the push immediately; wait to make
+it*. Pushes there are neither offered nor waited for: fetch before, read the
+diff after, commit as usual, say nothing in chat. Its work is hidden by default
+— neither a write nor the absence of one is reported; it surfaces only when the
+user asks. The exception is a diff with hunks you did not intend: report that
+as *Read the diff after every push* says.
 
 **Absence is a signal, not an error.** If a file you expected is gone, say so —
 do not recreate it. It was far more likely deleted on purpose than lost, and
@@ -210,12 +208,15 @@ messages, below), never as `context dump <date>`.
 
 1. Re-read this file, and list `contexts/<project>/`, in every turn where you
    touch context files — not just the first. A SHA that matches the copy
-   already read in this thread counts as the re-read. Reuse existing
+   already read in this thread counts as the re-read, and a listing of the
+   engine repo's root gives that SHA without fetching the file. Reuse existing
    filenames exactly; never invent a variant of a name already there. If the
    folder has a `README.md`, read it before adding, moving, or renaming
    anything: that is where the project's own layout rules live.
 2. Re-fetch every existing file you are about to overwrite, in the same turn as
-   the push. A copy you read earlier in the thread does not count.
+   the push. A copy you read earlier in the thread does not count. Send these
+   reads and step 1's as one batch of calls where you know the paths: every
+   round trip re-reads the whole thread, however few calls it carries.
 3. Push full final content. Holding only part of a file, say so and skip it.
 4. Once the user has agreed, use `push_files` — one commit, no blob SHA needed
    for overwrites. A thread holding a fresh clone may commit and push with
@@ -229,10 +230,10 @@ messages, below), never as `context dump <date>`.
    No file carries history of its own (see *No file narrates its own edits*);
    the commit message is where a fact's provenance lives.
 5. Never create branches or PRs. Never delete a file on your own initiative,
-   with two exceptions: an actioned handoff addressed to you, and a file the
-   user has told you to delete. Say what makes it deletable before you do it
-   — superseded by X, moved to Y, decided against — and stop if you cannot,
-   because a delete you cannot explain is one you have misunderstood.
+   only one the user has told you to delete. Say what makes it deletable
+   before you do it — superseded by X, moved to Y, decided against — and
+   stop if you cannot, because a delete you cannot explain is one you have
+   misunderstood.
 6. Reply with paths written, flagging any that already existed.
 
 Never put credentials, tokens, or machine-specific paths in the data repo.
@@ -271,7 +272,6 @@ Everything else takes the first type that applies:
   still be acting on the old version; this type is what flags it in the log.
   A status line that progress overtook is `record`.
 - `record` — adds: a finding, a decision, progress.
-- `handoff` — creates a handoff.
 - `fix` — repairs something broken, meaning unchanged: a broken path, a
   typo, text restored after an overwrite.
 - `cleanup` — editorial only: rewording, tightening, reordering,
@@ -304,6 +304,11 @@ turn — never wait to be told. Switched, told to stay, or a next message
 that carries on with the work without mentioning the model: carry on —
 pressing on counts as staying. Stop again only if that message raises the
 model without settling it.
+
+**Two mismatches don't stop.** A model above the recommended one, in the
+order the settings file gives, and a line whose row says there is no stop:
+name the recommended model as usual and carry on. The user can switch at any
+turn.
 
 **An earlier turn's reading stands.** Each response runs on whatever the
 selector held when it was sent, and a switch between turns is invisible to
@@ -377,16 +382,6 @@ so:
 `/MIR` reverts local edits at the next pull, which is easy to forget for a
 file that invites editing in place, like a script. Say so when you add one.
 
-## Handoffs
-
-A note from a thread in one project to the topic in **another** project that
-owns the work — the only kind there still is, now that nothing inside a
-project routes between its own threads by owner. There is no folder you may
-write to for it: the other project's folder is outside yours, and the repo
-root is too. Write the note inline and give it to the user to carry. That is the
-intended route, not a workaround: you frequently cannot name the destination
-project anyway, only the thing that owns the decision, and the user can.
-
 ## Writing straight to the PC
 
 If the thread can reach a project's local folder, write the same final content
@@ -408,8 +403,14 @@ was not available.
 ## Rejected
 
 - Chats outside any project as the default, so one thread reads and
-  writes every folder: any thread can already read every folder, and a
-  thread with no folder needs the user's word for each write, where a
-  project thread needs it only outside its own.
+  writes every folder: any thread can already read every folder and
+  offer edits to it.
 - A README per project listing which file owns what: the files say it
   themselves (*A file says what it owns*); a list would be a second copy.
+- Threads kept out of other projects' folders, with handoff notes for what
+  they find: a thread elsewhere can make the same edit just as well, and the
+  notes left the user to carry them.
+- Splitting this file, or reading it only once files are touched: measured
+  2026-12-25, reading it whole cost about as much as one extra round trip and
+  a split saved less than that, and the reply rules apply from the first
+  message.

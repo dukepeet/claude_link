@@ -1,12 +1,12 @@
 # Session settings
 
 Read when the session's type is clear — usually the first turn — per
-PROTOCOL.md, Session settings. Name the matching model and effort once,
-then carry on; on a mismatch, stop. Session types are shapes, not topics:
+PROTOCOL.md, Session settings, which also says how to name the match and
+which mismatches stop. Session types are shapes, not topics:
 one file serves every project. Effort labels are placeholders for whatever
 the selector shows, and model names are families: read each as the newest
 model the selector offers in it. When a family is added or retired, this
-table is the only place to update.
+table and the order under it are the only places to update.
 
 | Session type | Looks like | Model | Effort |
 |---|---|---|---|
@@ -18,6 +18,10 @@ table is the only place to update.
 | Design | Changes a role, a rule, a Rejected or Not decided line — rewriting what a rule says, not applying it, in one file or several; or any change touching more than one file. A wrong call costs a rewrite git can undo. | Opus | high |
 | Diagnosis | A call whose wrong answer is paid outside the repo — a purchase of any size, a physical change, a fix built on a wrong root cause, a plan structure months of work will follow. Usually an evidence loop that ends in a verdict. | Opus; Fable for a second opinion on the verdict | high; see Inside Diagnosis |
 | Wrap-up | The user says "wrap up" (PROTOCOL.md, Wrapping up). One long turn, many files: what the thread holds and the files don't is written now or lost, and nothing after it catches an omission. | Fable, whatever the session's own line | high |
+
+Model order, weakest first: Haiku, Sonnet, Opus. Fable sits outside it: it
+costs more than Opus without being stronger, so off its own lines it stops
+like any other mismatch unless the row says otherwise.
 
 Fable earns its burn only as a second opinion on a verdict that cannot be
 undone or that the evidence leaves open — and at the wrap-up, where the call

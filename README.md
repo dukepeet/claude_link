@@ -115,15 +115,17 @@ Customize → Connectors limits what the connector can do, though not where.
     If the tools are unavailable, say so before anything else and stop —
     do not answer from memory. This conversation cannot see the context
     files, and nothing in this prompt substitutes for them.
-    Read PROTOCOL.md from dukepeet/claude_link and follow it, in every turn
-    where you touch context files — it changes, and a copy you read earlier
-    in this conversation does not count.
+    Read PROTOCOL.md and claude-session-settings.md from dukepeet/claude_link
+    together and follow them. PROTOCOL.md changes: in every turn where you
+    touch context files, check your copy is still current, as its step 1
+    says.
 
-The stub has to name the connector, because the file it points at is unreadable
-until the connector works. It also has to demand the re-read: these
-instructions are the only thing re-injected on every turn, so a conversation
-that started before a protocol change will otherwise keep following the version
-it read once and never notice.
+The stub has to name the connector, because the files it points at are
+unreadable until the connector works. It names both files so they arrive in one
+round trip. It also has to demand the check: these instructions are the only
+thing re-injected on every turn, so a conversation that started before a
+protocol change will otherwise keep following the version it read once and
+never notice.
 
 Do not keep copies of the context files in the project's knowledge. A thread
 reads the repo, so a second copy serves only a surface where the connector is
