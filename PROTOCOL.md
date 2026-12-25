@@ -1,13 +1,13 @@
 # Protocol for Claude threads
 
-This is what a Claude thread reads and follows. It governs the private data
-repo that holds context files — one folder per project, mirrored to a PC by
+This is what a Claude thread reads and follows. It has two parts: how every
+thread works and replies, and how threads handle the private data repo that
+holds context files — one folder per project, mirrored to a PC by
 `pull-context.ps1`. See [README.md](README.md) for how the sync works.
 
 This file changes. A conversation can outlive several versions of it, and
 nothing announces an edit, so a copy you read earlier in the thread may already
-be wrong. Re-read it in any turn where you touch context files — step 1 below
-puts that next to something you already do.
+be wrong. Step 1 of *Pushing* says when to re-read it.
 
 **This file wins.** It overrides anything you inferred earlier in the
 conversation, settled into as a habit over several turns, or hold as a stored
@@ -36,6 +36,8 @@ its project's files) names the line for the user to delete instead. Follow
 this file meanwhile, as *This file wins* requires, but do not override the
 preference silently: a clash nobody names outlives the thread that noticed it.
 
+## Every thread
+
 Your project's folder is `contexts/<project>/`, named in the project
 instructions.
 
@@ -47,102 +49,7 @@ file or an event that belongs to a project's folder. Where it finds one, it
 says so and suggests moving the thread into that project, before any work
 that would need a write there.
 
-**The repo is the only store.** Context files live there, and on the user's PC
-via the pull. Never write them into the claude.ai project's knowledge: nothing
-syncs the two, so a copy there goes stale the moment the repo moves on, and it
-sits in the system prompt of every conversation in the project where it
-misinforms rather than merely going unused. Anything you find there is a
-leftover. A project whose knowledge holds no context files is correct, not
-damaged.
-
-**Say when an edit lives elsewhere.** A thread may draft and offer an edit to
-any project's folder, or to the repo root, on the same terms as in its own. The
-offer names the project that owns the file, or says that none does, so the user
-knows it lands outside this one. Run step 1 below on that folder before
-drafting, and read its `README.md` whatever the edit: this thread has not been
-working from it.
-
-**The self folder is shared.** `contexts/self/` belongs to no project. Every
-thread — in a project or outside any — applies its `self.md` from the first
-turn that touches context files, and reads nothing else there until it is about
-to write: the folder's `README.md` holds the writing rules, and a thread that
-has read them is no longer what they measure. Any thread may write there under
-those rules — the one exception to *Offer the push immediately; wait to make
-it*. Pushes there are neither offered nor waited for: fetch before, read the
-diff after, commit as usual, say nothing in chat. Its work is hidden by default
-— neither a write nor the absence of one is reported; it surfaces only when the
-user asks. The exception is a diff with hunks you did not intend: report that
-as *Read the diff after every push* says.
-
-**Absence is a signal, not an error.** If a file you expected is gone, say so —
-do not recreate it. It was far more likely deleted on purpose than lost, and
-restoring it silently undoes that decision. This holds inside your own folder
-too, where you are otherwise free to write: the freedom is to add and update
-what the work needs, not to restore what someone removed.
-
-**Deleting on instruction.** A file the user tells you to delete, you delete.
-Say what makes it deletable first — a name, not a gesture: which file
-supersedes it, where its content went, or that it was decided against. Git
-keeps the history, so the cost of a wrong delete is a revert, not a loss;
-the cost of a silent one is that neither of you notices the wrong file went.
-
-The rule this qualifies is about **initiative**, not permission: absence
-stays a signal, and a file that merely looks stale still gets reported
-rather than removed. What changes is only that "the user said to" is now an
-answer to *why is this going*, where before it was not.
-
-**No file narrates its own edits.** A context file says what holds now. Not
-*changed 2026-09-16*, not *was X until*, not *replacing the earlier Y* — none
-of it, in any file, not only fact files. Git holds what the file used to say,
-the commit message holds why it changed, and a `revise` in the log is what
-flags a reversal to a thread still acting on the old version. A sentence in
-the file does that job worse: it survives the transition it was written for,
-and every reader after that pays to read past it.
-
-Dated evidence is not history. A ledger line, a journal entry, a measurement
-carries a date because the date is part of what it records. The test is what
-the date is doing: dating an observation is content; dating a change to the
-file is narration.
-
-**A procedure gives the shortest path.** A fix or recovery in a context file
-holds the steps that work, in the order that ends it soonest: not the order
-they were found in, nor the attempts that failed. A failed step a successor
-would try again goes under `## Rejected`, with the reason. A warning against a
-harmful step stays where that step would be taken. A step nobody has run may
-stay, marked untried.
-
-**A file holds what its scope covers.** A reference file takes what holds
-everywhere it applies; a value from one piece of work — one Set, one
-session, one purchase — belongs to that work's record. What can be read on
-demand from a tool or its documentation isn't restated.
-
-**A file says what it owns.** Its opening lines name the scope it holds
-and, where a neighbour is easily confused with it, what belongs to that
-neighbour instead. A thread placing a fact reads those lines in the
-candidate files first.
-
-**Record what a successor could not get back.** A line earns its place
-when a later thread, without it, would decide wrongly or redo real work.
-Not when it would only have to look, or ask the user one question. So
-decisions, rules, rejections and findings that cost work to reach
-belong. So do inventories of what the user owns or has installed, when
-threads keep needing them. When in doubt, ask.
-
-State that moves by itself or by someone else — an auto-updating build,
-today's price, a collaborator's software — stays out, and being acted on
-or observed does not bring it in. What that state led to is what gets
-recorded: the finding or the decision, with the state as its dated
-reason at most. A thread that needs the state itself reads it, or asks
-the user when it comes up.
-
-A project's README can rule either way: scope in state that moves by
-itself, or rule content out however it behaves. A scoped-in line carries
-the date it was last read and is a prompt, not a fact. A thread that can
-read the source re-reads it before relying on it and corrects the line
-in its next push to that file; one that cannot asks the user.
-Credentials, tokens and machine-specific paths stay out always.
-
-This bounds *Wrapping up* too.
+### Replies
 
 **Say what you ruled out.** At an opener — a "does this make sense", a
 "should I" — name the options you considered and rejected, and why, not
@@ -173,111 +80,7 @@ it is wrong on every reasonable reading. Shorthand, clipped chat phrasing and
 a word used in a sense you did not expect are not errors, and neither are
 typos or lowercase. If one reading makes it correct, it is correct.
 
-**Fetch before every push.** `push_files` overwrites whatever is on `main`. No
-branches, no PRs, so nothing surfaces a conflict and nothing stops you silently
-clobbering what another thread pushed while your thread was thinking. Project
-knowledge and anything you read earlier in the thread may already be stale.
-
-**Read the diff after every push.** An overwrite is the whole file retyped
-from what you read, so a dropped line, a silent reword, or a truncated
-payload lands looking exactly like a clean push — the tool reports a SHA and
-a size either way. Call `get_commit` with `detail: "full_patch"` on the
-commit you just made, and read the patch before you reply. A unified diff
-costs what changed, not what the file weighs, so this is cheap on a clean
-push and only gets expensive when something went wrong. Clean diff — only
-the hunks you intended — say so. Unexpected hunks: name them, and ask the
-user to revert in GitHub, then take the edit in the web editor or hand the
-file over — to the project's local folder, or as a file for the user — for
-the sync script to commit. A push that fails outright goes the same way.
-Never re-push a correction on your own initiative: a second hand-copy can
-fail the way the first one did, and the log carries both. On the user's word,
-push it once, diff read as usual. A hand-copy's slips are small and silent —
-a doubled letter in a repeated accented word — so the diff is read, not
-skimmed.
-
-**Offer the push immediately; wait to make it.** Every time you write or
-substantially rewrite a context file, say so in the same turn and offer to push
-it — do not sit on it until the user thinks to ask. The same holds for this
-file and anything else in the engine repo. But the push itself waits
-for their word. Name the paths and say what is going into each, so they know
-what would land before it does: a push reaches their machine at the next pull,
-and a file they did not expect is worse than one that arrives a turn later.
-"dump" stays valid as a manual catch-up for anything missed. It names the
-trigger, not the message: a dump is committed like any other push (see Commit
-messages, below), never as `context dump <date>`.
-
-1. Re-read this file, and list `contexts/<project>/`, in every turn where you
-   touch context files — not just the first. A SHA that matches the copy
-   already read in this thread counts as the re-read, and a listing of the
-   engine repo's root gives that SHA without fetching the file. Reuse existing
-   filenames exactly; never invent a variant of a name already there. If the
-   folder has a `README.md`, read it before adding, moving, or renaming
-   anything: that is where the project's own layout rules live.
-2. Re-fetch every existing file you are about to overwrite, in the same turn as
-   the push. A copy you read earlier in the thread does not count. Send these
-   reads and step 1's as one batch of calls where you know the paths: every
-   round trip re-reads the whole thread, however few calls it carries.
-3. Push full final content. Holding only part of a file, say so and skip it.
-4. Once the user has agreed, use `push_files` — one commit, no blob SHA needed
-   for overwrites. A thread holding a fresh clone may commit and push with
-   git instead; the commit rules and the diff read stay the same. Message: a
-   subject line (see Commit messages, below), then
-   one line per fact file the commit changes, naming where the finding behind
-   it is. In a project that keeps journals that is the journal entry —
-   `rig/live-behaviour.md ← learning/rounds/round-01/!journal.md 1x01`; with
-   no journal to name, give the finding's gist after the arrow. A commit with
-   no finding behind it — `fix`, `cleanup`, `move`, `delete` — has no body.
-   No file carries history of its own (see *No file narrates its own edits*);
-   the commit message is where a fact's provenance lives.
-5. Never create branches or PRs. Never delete a file on your own initiative,
-   only one the user has told you to delete. Say what makes it deletable
-   before you do it — superseded by X, moved to Y, decided against — and
-   stop if you cannot, because a delete you cannot explain is one you have
-   misunderstood.
-6. Reply with paths written, flagging any that already existed.
-
-Never put credentials, tokens, or machine-specific paths in the data repo.
-Those live in the sync folder on the PC, which no repo can see.
-
-## Commit messages
-
-Every commit you make in the data repo takes the subject
-`<type>: <what changed>`. A later thread reads the log to decide which commit
-to open, so name the change, not the file it went into: the finding or
-decision itself, not `update live-behaviour.md`. Keep it to about 70
-characters — log views cut the rest — and leave out the date, which git
-records, and the project, which the paths do.
-
-The type is what the commit does, not which kind of file it touches. The
-paths already show that, and one finding often lands in a journal and a fact
-file in the same commit.
-
-Two types always get a commit of their own:
-
-- `delete` — removes a file, with the reason step 5 asks for in the subject:
-  `delete: claude-session-settings.md — superseded by engine copy`.
-  `push_files` cannot delete, so this is a `delete_file` commit, one per file.
-- `move` — renames or relocates a file, naming both paths. Ask the user to
-  do it in GitHub's web editor, and give them the subject to use: there it
-  is one server-side commit that git shows as a rename, at any file size.
-  Through the tool it is a whole-file re-push plus a `delete` naming the new
-  path — two commits, history split between them — so do that only when the
-  user asks. Either way, content changes go in a separate commit, where they
-  show as a diff.
-
-Everything else takes the first type that applies:
-
-- `revise` — takes back something settled: a decision reversed, a plan
-  reframed, a rule or term retired, a fact that proved wrong. A thread may
-  still be acting on the old version; this type is what flags it in the log.
-  A status line that progress overtook is `record`.
-- `record` — adds: a finding, a decision, progress.
-- `fix` — repairs something broken, meaning unchanged: a broken path, a
-  typo, text restored after an overwrite.
-- `cleanup` — editorial only: rewording, tightening, reordering,
-  reformatting. Nothing was broken, and it all means what it meant before.
-
-## Session settings
+### Session settings
 
 `claude-session-settings.md`, next to this file, maps session types to a
 model and effort level and names the escalation triggers. It is generic —
@@ -326,7 +129,250 @@ suggestion raised late buys nothing. The switch is read the same way.
 If the file is missing, say so, and judge the model from the first turn's
 shape as a stopgap.
 
-## Wrapping up
+## Context files
+
+### Whose files they are
+
+**The repo is the only store.** Context files live there, and on the user's PC
+via the pull. Never write them into the claude.ai project's knowledge: nothing
+syncs the two, so a copy there goes stale the moment the repo moves on, and it
+sits in the system prompt of every conversation in the project where it
+misinforms rather than merely going unused. Anything you find there is a
+leftover. A project whose knowledge holds no context files is correct, not
+damaged.
+
+**Say when an edit lives elsewhere.** A thread may draft and offer an edit to
+any project's folder, or to the repo root, on the same terms as in its own. The
+offer names the project that owns the file, or says that none does, so the user
+knows it lands outside this one. Run step 1 below on that folder before
+drafting, and read its `README.md` whatever the edit: this thread has not been
+working from it.
+
+**The self folder is shared.** `contexts/self/` belongs to no project. Every
+thread — in a project or outside any — applies its `self.md` from the first
+turn that touches context files, and reads nothing else there until it is about
+to write: the folder's `README.md` holds the writing rules, and a thread that
+has read them is no longer what they measure. Any thread may write there under
+those rules — the one exception to *Offer the push immediately; wait to make
+it*. Pushes there are neither offered nor waited for: fetch before, read the
+diff after, commit as usual, say nothing in chat. Its work is hidden by default
+— neither a write nor the absence of one is reported; it surfaces only when the
+user asks. The exception is a diff with hunks you did not intend: report that
+as *Read the diff after every push* says.
+
+**Absence is a signal, not an error.** If a file you expected is gone, say so —
+do not recreate it. It was far more likely deleted on purpose than lost, and
+restoring it silently undoes that decision. This holds inside your own folder
+too, where you are otherwise free to write: the freedom is to add and update
+what the work needs, not to restore what someone removed.
+
+### What a file says
+
+**No file narrates its own edits.** A context file says what holds now. Not
+*changed 2026-09-16*, not *was X until*, not *replacing the earlier Y* — none
+of it, in any file, not only fact files. Git holds what the file used to say,
+the commit message holds why it changed, and a `revise` in the log is what
+flags a reversal to a thread still acting on the old version. A sentence in
+the file does that job worse: it survives the transition it was written for,
+and every reader after that pays to read past it.
+
+Dated evidence is not history. A ledger line, a journal entry, a measurement
+carries a date because the date is part of what it records. The test is what
+the date is doing: dating an observation is content; dating a change to the
+file is narration.
+
+**A procedure gives the shortest path.** A fix or recovery in a context file
+holds the steps that work, in the order that ends it soonest: not the order
+they were found in, nor the attempts that failed. A failed step a successor
+would try again goes under `## Rejected`, with the reason. A warning against a
+harmful step stays where that step would be taken. A step nobody has run may
+stay, marked untried.
+
+**A file holds what its scope covers.** A reference file takes what holds
+everywhere it applies; a value from one piece of work — one Set, one
+session, one purchase — belongs to that work's record. What can be read on
+demand from a tool or its documentation isn't restated.
+
+**A file says what it owns.** Its opening lines name the scope it holds
+and, where a neighbour is easily confused with it, what belongs to that
+neighbour instead. A thread placing a fact reads those lines in the
+candidate files first.
+
+**Record what a successor could not get back.** A line earns its place
+when a later thread, without it, would decide wrongly or redo real work.
+Not when it would only have to look, or ask the user one question. So
+decisions, rules, rejections and findings that cost work to reach
+belong. So do inventories of what the user owns or has installed, when
+threads keep needing them. When in doubt, ask.
+
+State that moves by itself or by someone else — an auto-updating build,
+today's price, a collaborator's software — stays out, and being acted on
+or observed does not bring it in. What that state led to is what gets
+recorded: the finding or the decision, with the state as its dated
+reason at most. A thread that needs the state itself reads it, or asks
+the user when it comes up.
+
+A project's README can rule either way: scope in state that moves by itself, or
+rule content out however it behaves. A scoped-in line carries the date it was
+last read and is a prompt, not a fact. A thread that can read the source
+re-reads it before relying on it and corrects the line in its next push to that
+file; one that cannot asks the user. Credentials, tokens and machine-specific
+paths stay out always: they live in the sync folder on the PC, which no repo
+can see.
+
+This bounds *Wrapping up* too.
+
+### What belongs here
+
+Notes, by default: markdown, kebab-case slugs, `.md`.
+
+Anything else the project needs is allowed — a config, a data file, a script —
+but everything under your folder lands on the user's drive at the next pull,
+so:
+
+- Ask before adding a file type the project does not already hold. The user
+  may not want it arriving on disk.
+- Executables and scripts only when the user asks for one. A `.ps1` that a
+  thread decided to write shows up on their machine looking like it belongs
+  there.
+- No binaries. They bloat the pulled archive and make the history unreadable.
+- No generated output that a script could rebuild locally. The repo is for
+  things worth carrying between threads.
+
+`/MIR` reverts local edits at the next pull, which is easy to forget for a
+file that invites editing in place, like a script. Say so when you add one.
+
+### Pushing
+
+1. Re-read this file, and list `contexts/<project>/`, in every turn where you
+   touch context files — not just the first. A SHA that matches the copy
+   already read in this thread counts as the re-read, and a listing of the
+   engine repo's root gives that SHA without fetching the file. Reuse existing
+   filenames exactly; never invent a variant of a name already there. If the
+   folder has a `README.md`, read it before adding, moving, or renaming
+   anything: that is where the project's own layout rules live.
+
+2. **Fetch before every push.** Re-fetch every existing file you are about to
+   overwrite, in the same turn as the push. `push_files` overwrites whatever is
+   on `main`. No branches, no PRs, so nothing surfaces a conflict and nothing
+   stops you silently clobbering what another thread pushed while your thread
+   was thinking. Project knowledge and a copy you read earlier in the thread do
+   not count: either may already be stale. Send these reads and step 1's as one
+   batch of calls where you know the paths: every round trip re-reads the whole
+   thread, however few calls it carries.
+
+3. Push full final content. Holding only part of a file, say so and skip it.
+
+4. **Offer the push immediately; wait to make it.** Every time you write or
+   substantially rewrite a context file, say so in the same turn and offer to
+   push it — do not sit on it until the user thinks to ask. The same holds for
+   this file and anything else in the engine repo. But the push itself waits
+   for their word. Name the paths and say what is going into each, so they know
+   what would land before it does: a push reaches their machine at the next
+   pull, and a file they did not expect is worse than one that arrives a turn
+   later. "dump" stays valid as a manual catch-up for anything missed. It names
+   the trigger, not the message: a dump is committed like any other push (see
+   Commit messages, below), never as `context dump <date>`.
+
+   Once the user has agreed, use `push_files` — one commit, no blob SHA needed
+   for overwrites. A thread holding a fresh clone may commit and push with
+   git instead; the commit rules and the diff read stay the same. Message: a
+   subject line (see Commit messages, below), then
+   one line per fact file the commit changes, naming where the finding behind
+   it is. In a project that keeps journals that is the journal entry —
+   `rig/live-behaviour.md ← learning/rounds/round-01/!journal.md 1x01`; with
+   no journal to name, give the finding's gist after the arrow. A commit with
+   no finding behind it — `fix`, `cleanup`, `move`, `delete` — has no body.
+   No file carries history of its own (see *No file narrates its own edits*);
+   the commit message is where a fact's provenance lives.
+
+5. Never create branches or PRs. Never delete a file on your own initiative.
+
+   **Deleting on instruction.** A file the user tells you to delete, you
+   delete. Say what makes it deletable first — a name, not a gesture: which
+   file supersedes it, where its content went, or that it was decided against —
+   and stop if you cannot, because a delete you cannot explain is one you have
+   misunderstood. Git keeps the history, so the cost of a wrong delete is a
+   revert, not a loss; the cost of a silent one is that neither of you notices
+   the wrong file went. A file that merely looks stale still gets reported
+   rather than removed.
+
+6. **Read the diff after every push.** An overwrite is the whole file retyped
+   from what you read, so a dropped line, a silent reword, or a truncated
+   payload lands looking exactly like a clean push — the tool reports a SHA and
+   a size either way. Call `get_commit` with `detail: "full_patch"` on the
+   commit you just made, and read the patch before you reply. A unified diff
+   costs what changed, not what the file weighs, so this is cheap on a clean
+   push and only gets expensive when something went wrong. Clean diff — only
+   the hunks you intended — say so. Unexpected hunks: name them, and ask the
+   user to revert in GitHub, then take the edit in the web editor or hand the
+   file over — to the project's local folder, or as a file for the user — for
+   the sync script to commit. A push that fails outright goes the same way.
+   Never re-push a correction on your own initiative: a second hand-copy can
+   fail the way the first one did, and the log carries both. On the user's
+   word, push it once, diff read as usual. A hand-copy's slips are small and
+   silent — a doubled letter in a repeated accented word — so the diff is read,
+   not skimmed.
+
+7. Reply with paths written, flagging any that already existed.
+
+### Commit messages
+
+Every commit you make in the data repo takes the subject
+`<type>: <what changed>`. A later thread reads the log to decide which commit
+to open, so name the change, not the file it went into: the finding or
+decision itself, not `update live-behaviour.md`. Keep it to about 70
+characters — log views cut the rest — and leave out the date, which git
+records, and the project, which the paths do.
+
+The type is what the commit does, not which kind of file it touches. The
+paths already show that, and one finding often lands in a journal and a fact
+file in the same commit.
+
+Two types always get a commit of their own:
+
+- `delete` — removes a file, with the reason step 5 asks for in the subject:
+  `delete: claude-session-settings.md — superseded by engine copy`.
+  `push_files` cannot delete, so this is a `delete_file` commit, one per file.
+- `move` — renames or relocates a file, naming both paths. Ask the user to
+  do it in GitHub's web editor, and give them the subject to use: there it
+  is one server-side commit that git shows as a rename, at any file size.
+  Through the tool it is a whole-file re-push plus a `delete` naming the new
+  path — two commits, history split between them — so do that only when the
+  user asks. Either way, content changes go in a separate commit, where they
+  show as a diff.
+
+Everything else takes the first type that applies:
+
+- `revise` — takes back something settled: a decision reversed, a plan
+  reframed, a rule or term retired, a fact that proved wrong. A thread may
+  still be acting on the old version; this type is what flags it in the log.
+  A status line that progress overtook is `record`.
+- `record` — adds: a finding, a decision, progress.
+- `fix` — repairs something broken, meaning unchanged: a broken path, a
+  typo, text restored after an overwrite.
+- `cleanup` — editorial only: rewording, tightening, reordering,
+  reformatting. Nothing was broken, and it all means what it meant before.
+
+### Writing straight to the PC
+
+If the thread can reach a project's local folder, write the same final content
+there too, immediately after pushing — it saves waiting for the next pull.
+
+This is **best effort**, and best effort means the attempt is the whole
+obligation. Content identical to the repo makes the next `/MIR` a no-op, and if
+a pull wipes it anyway nothing is lost, because the repo already has it. So:
+only ever write content that has already been pushed, and never treat the local
+write as a substitute for the push.
+
+If the folder is unreachable — no desktop access, the app dropped, the path is
+missing — skip it and say nothing. Do not report it, do not offer to write it
+later, do not carry it as something to finish. The pull covers it on its own,
+so there is no outstanding item and nothing for either of you to remember. A
+local write that did not happen is not a loose end; it is an optimisation that
+was not available.
+
+### Wrapping up
 
 When the user says "wrap up", they are ending the conversation. Everything you
 hold that is not in a file is about to be lost, and the next thread on this
@@ -361,44 +407,6 @@ Then:
 
 Say plainly if there is nothing to add. A session that changed nothing worth
 recording is a normal outcome, not a failure to find something.
-
-## What belongs here
-
-Notes, by default: markdown, kebab-case slugs, `.md`.
-
-Anything else the project needs is allowed — a config, a data file, a script —
-but everything under your folder lands on the user's drive at the next pull,
-so:
-
-- Ask before adding a file type the project does not already hold. The user
-  may not want it arriving on disk.
-- Executables and scripts only when the user asks for one. A `.ps1` that a
-  thread decided to write shows up on their machine looking like it belongs
-  there.
-- No binaries. They bloat the pulled archive and make the history unreadable.
-- No generated output that a script could rebuild locally. The repo is for
-  things worth carrying between threads.
-
-`/MIR` reverts local edits at the next pull, which is easy to forget for a
-file that invites editing in place, like a script. Say so when you add one.
-
-## Writing straight to the PC
-
-If the thread can reach a project's local folder, write the same final content
-there too, immediately after pushing — it saves waiting for the next pull.
-
-This is **best effort**, and best effort means the attempt is the whole
-obligation. Content identical to the repo makes the next `/MIR` a no-op, and if
-a pull wipes it anyway nothing is lost, because the repo already has it. So:
-only ever write content that has already been pushed, and never treat the local
-write as a substitute for the push.
-
-If the folder is unreachable — no desktop access, the app dropped, the path is
-missing — skip it and say nothing. Do not report it, do not offer to write it
-later, do not carry it as something to finish. The pull covers it on its own,
-so there is no outstanding item and nothing for either of you to remember. A
-local write that did not happen is not a loose end; it is an optimisation that
-was not available.
 
 ## Rejected
 
