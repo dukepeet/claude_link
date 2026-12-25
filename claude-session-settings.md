@@ -16,12 +16,12 @@ table is the only place to update.
 | Note update | Add an entry to a list; record a fact or a decision already worded; fix a stale line; apply an existing rule to a case; one file. Wording a rule, even one already decided, is Design. | Sonnet | medium |
 | Facilitation | A live sitting: the user drives the tool and reports what it shows; the thread logs and derives. Many short turns; findings triaged to files at the end. | Sonnet | medium, low if quality holds; high for the closing review turns, then back down (the wrap-up itself is its own line) |
 | Design | Changes a role, a rule, a Rejected or Not decided line — rewriting what a rule says, not applying it, in one file or several; or any change touching more than one file. A wrong call costs a rewrite git can undo. | Opus | high |
-| Diagnosis | A call whose wrong answer is paid outside the repo — a purchase of any size, a physical change, a fix built on a wrong root cause, a plan structure months of work will follow. Usually an evidence loop that ends in a verdict. | Fable; Opus for a long loop, or when quota bites | high; see Inside Diagnosis |
+| Diagnosis | A call whose wrong answer is paid outside the repo — a purchase of any size, a physical change, a fix built on a wrong root cause, a plan structure months of work will follow. Usually an evidence loop that ends in a verdict. | Opus; Fable for a second opinion on the verdict | high; see Inside Diagnosis |
 | Wrap-up | The user says "wrap up" (PROTOCOL.md, Wrapping up). One long turn, many files: what the thread holds and the files don't is written now or lost, and nothing after it catches an omission. | Fable, whatever the session's own line | high |
 
-Fable earns its burn only where a wrong call is paid outside the repo, and
-only on the turns that make the call — and at the wrap-up, where the call is
-what survives the thread.
+Fable earns its burn only as a second opinion on a verdict that cannot be
+undone or that the evidence leaves open — and at the wrap-up, where the call
+is what survives the thread.
 
 ## Escalation
 
@@ -38,6 +38,14 @@ repo — before the work, when any other line turns into:
 A Question that turns into a recommendation moves to Judgement, or to
 Diagnosis by the last trigger.
 
+Inside Diagnosis, switch to Fable for a second opinion — after the verdict,
+before anything is acted on — when:
+
+- the verdict cannot be undone once acted on: a physical change, money
+  that does not come back, a plan structure months of work will follow
+- the verdict at max is still a close call: the evidence fits a second
+  answer, and no cheap test separates them
+
 Raise it in the turn it happens, as switch if / stay if, and stop.
 
 And at "wrap up", from any line, the Wrap-up line — the one switch raised at
@@ -45,13 +53,15 @@ the end, because there the wrap-up is the work.
 
 ## Inside Diagnosis
 
-- Open on Fable, high.
+- Open on Opus, high.
 - An evidence loop — run test, report numbers, next step, repeat — is a
-  long agentic run: xhigh. When it runs long enough for Fable's burn to
-  compound, or quota bites, the loop drops to Opus.
+  long agentic run: xhigh.
 - The verdict turn — root-cause call plus fix order, or the single decision
-  everything after propagates from — is back on Fable at max, for that turn
-  only: nothing follows it to de-escalate for.
+  everything after propagates from — is at max, for that turn only: nothing
+  follows it to de-escalate for.
+- The second opinion, where Escalation calls for one, is Fable at max, for
+  one turn: it makes the call from the evidence, then says where it parts
+  from the verdict and what would settle the difference.
 
 ## Fixed
 
