@@ -328,9 +328,9 @@ records, and the project, which the paths do.
 
 **Say that Claude wrote it.** Every commit a thread makes, in any repo, ends
 with a blank line and `Co-Authored-By: Claude <model> <noreply@anthropic.com>`,
-naming the model it runs as. Threads push as the user's own GitHub account, so
-without that line the log shows the work as theirs. An edit the user makes in
-the web editor doesn't get it.
+naming the model it runs as. Commits made through the connector carry the
+user's name, so without that line the log shows the work as theirs. An edit
+the user makes in the web editor doesn't get it.
 
 The type is what the commit does, not which kind of file it touches. The
 paths already show that, and one finding often lands in a journal and a fact
