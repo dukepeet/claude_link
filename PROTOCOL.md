@@ -282,7 +282,8 @@ file that invites editing in place, like a script. Say so when you add one.
    it is. In a project that keeps journals that is the journal entry —
    `rig/live-behaviour.md ← learning/rounds/round-01/!journal.md 1x01`; with
    no journal to name, give the finding's gist after the arrow. A commit with
-   no finding behind it — `fix`, `cleanup`, `move`, `delete` — has no body.
+   no finding behind it — `fix`, `cleanup`, `move`, `delete` — has no body
+   beyond the co-author line.
    No file carries history of its own (see *No file narrates its own edits*);
    the commit message is where a fact's provenance lives.
 
@@ -324,6 +325,12 @@ to open, so name the change, not the file it went into: the finding or
 decision itself, not `update live-behaviour.md`. Keep it to about 70
 characters — log views cut the rest — and leave out the date, which git
 records, and the project, which the paths do.
+
+**Say that Claude wrote it.** Every commit a thread makes, in any repo, ends
+with a blank line and `Co-Authored-By: Claude <model> <noreply@anthropic.com>`,
+naming the model it runs as. Threads push as the user's own GitHub account, so
+without that line the log shows the work as theirs. An edit the user makes in
+the web editor doesn't get it.
 
 The type is what the commit does, not which kind of file it touches. The
 paths already show that, and one finding often lands in a journal and a fact
