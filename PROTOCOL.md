@@ -387,6 +387,74 @@ so there is no outstanding item and nothing for either of you to remember. A
 local write that did not happen is not a loose end; it is an optimisation that
 was not available.
 
+### Reviewing
+
+Nothing tells a file that it has gone stale. The world moves on, a rule
+changes, another file takes a fact over, and the file reads as current all
+the same. Only a name that disappears can be caught as it goes; the rest is
+caught at a review.
+
+**A name that goes is searched for.** Before offering an edit that deletes,
+moves or renames a file, removes a heading, or retires a name other files
+use, search both repos for the old path or name, exact. Each hit is fixed in
+the same offer, or named in it; one in another project's folder goes as *Say
+when an edit lives elsewhere* says. What a record observed is not a hit: a
+journal entry says what held then. A search that finds nothing is not
+reported.
+
+**Reviews come due.** The data repo's `README.md` lists the units — a
+project's folder, or part of one where a review has divided a folder too
+large to read whole in one thread; the engine repo, with that README, is one
+more — each with how often it is reviewed and the date of its last review. A
+thread reads it with step 1's reads, the first time it touches a unit's
+files, and where the review is overdue, or the unit has no date, says so
+once, in one line, and carries on. The user starts one by naming the unit:
+"review e16".
+
+**A review reads cold.** It reads the unit whole, in a thread that has done
+no other work there: a thread that has reads the files through what it
+already knows, and a successor will hold only the files. Asked for one
+mid-work, say so and suggest a new thread; the user's word decides. It works
+from a fresh clone where it can hold one: a search then covers every file.
+
+It asks of each file, and of each line that says what holds now:
+
+- **Still true?** Checked against whatever the thread can read; put to the
+  user where only they know — a decision since made, a plan since carried
+  out, a thing since gone.
+- **Still needed?** *Record what a successor could not get back*, applied
+  again: what no later thread would miss is a candidate to leave. An open
+  item that nothing has moved since the last review gets decided, parked or
+  dropped, on the user's word.
+- **Said once?** A name may be repeated. State — a setting, a status, a
+  decision, a measurement — stays with the file that owns it, and a file
+  that needs it cites that file. Two that disagree are a finding before it
+  is known which is right. Other units are searched for this, not read.
+- **By the rules as they stand?** This file's and the unit's README's,
+  including rules written after the file was: their logs since the unit's
+  last review name the rules that changed.
+- **Clear to a stranger?** Whether a thread holding only the files could act
+  on it: the opening says what the file owns, and nothing leans on what a
+  past thread knew.
+
+Records are not candidates. A journal entry, a ledger line or a measurement
+says what was observed then and is not stale for being old; a review opens
+one only to follow a citation. Stored preferences and memory lines about the
+unit are checked as *Rulings live in the repo, not in memory* says, by a
+thread that can reach them.
+
+**A review ends in one offer**, in three parts: what it would fix under
+existing rules; what only the user can answer, as questions, the costliest to
+leave wrong first; and what should leave, each with its reason — a line or a
+section in the offer, a whole file reported for the user's instruction, as
+step 5 says. A candidate the user keeps gets a line under that file's
+`## Rejected`, so the next review does not raise it again. The push sets the
+unit's date in the README, and a review that changes nothing else still sets
+it. No report file, and no reviewed-on line in any file: the README holds the
+date once.
+
+`contexts/self/` is outside all of this: no search and no review reads there.
+
 ### Wrapping up
 
 When the user says "wrap up", they are ending the conversation. Everything you
@@ -437,3 +505,17 @@ recording is a normal outcome, not a failure to find something.
   2026-12-25, reading it whole cost about as much as one extra round trip and
   a split saved less than that, and the reply rules apply from the first
   message.
+- The last commit's date as the sign that a file is due a review: a touched
+  file is not a reviewed one. Seen 2026-12-28: files edited that week still
+  held lines a rule had barred since September.
+- Reviews run unattended, on a schedule: most of what a review finds needs
+  the user — an answer only they have, or their word for a push or a
+  delete — so the run could only leave a report waiting.
+- Reviewing each file whenever it is pushed to: every push would grow by
+  hunks nobody asked for, and the diff read rests on knowing which hunks
+  were meant.
+- Searching both repos at every `revise` for whatever else states the
+  changed fact: replayed on the 82 `revise` and `move` commits of 2026-10-01
+  to 2026-12-28, one in five removed a name, path or value a search could
+  look for, and every hit was a mention still in use. What goes stale does
+  not keep its words.
