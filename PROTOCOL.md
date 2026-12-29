@@ -230,6 +230,11 @@ can see.
 
 This bounds *Wrapping up* too.
 
+**The user reads these files too.** Most of the prose in them is there for
+the user, not only for threads, so write it for a person to follow. A line
+the user comes to the file for earns its place even where no thread would
+miss it. When you can't tell whether they do, ask before cutting it.
+
 ### What belongs here
 
 Notes, by default: markdown, kebab-case slugs, `.md`.
@@ -423,9 +428,9 @@ It asks of each file, and of each line that says what holds now:
   user where only they know — a decision since made, a plan since carried
   out, a thing since gone.
 - **Still needed?** *Record what a successor could not get back*, applied
-  again: what no later thread would miss is a candidate to leave. An open
-  item that nothing has moved since the last review gets decided, parked or
-  dropped, on the user's word.
+  again: what neither a later thread nor the user would miss is a
+  candidate to leave. An open item that nothing has moved since the last
+  review gets decided, parked or dropped, on the user's word.
 - **Said once?** A name may be repeated. State — a setting, a status, a
   decision, a measurement — stays with the file that owns it, and a file
   that needs it cites that file. Two that disagree are a finding before it
