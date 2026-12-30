@@ -9,6 +9,10 @@ if (Get-Variable PSNativeCommandUseErrorActionPreference -EA 0) {
   $PSNativeCommandUseErrorActionPreference = $false
 }
 
+# Windows PowerShell 5.1 can stop Invoke-WebRequest at a security prompt unless this is
+# set, and a hidden run has nobody to answer it
+$PSDefaultParameterValues["Invoke-WebRequest:UseBasicParsing"] = $true
+
 # Where this machine gets its copy of this script. Overridable in sync-config.psd1,
 # which the self-update never touches -- editing it here would be undone on the next
 # pull. Set engineUrl = '' in the config to pin the script and stop self-updating.
@@ -62,7 +66,13 @@ try {
     $from = Join-Path $src "contexts\$k"
     if (Test-Path $from) {
       robocopy $from $dest /MIR /XF $keep /R:1 /W:1 /NFL /NDL /NJH /NJS /NP | Out-Null
-      if ($LASTEXITCODE -ge 8) { throw "robocopy failed for $k (exit $LASTEXITCODE)" }
+      if ($LASTEXITCODE -ge 8) {
+        # still a failure, but one locked file must not hold back the other projects
+        # or the self-update
+        $failed = "robocopy failed for $k (exit $LASTEXITCODE)"
+        Flag "FAILED: $failed"
+        continue
+      }
       # -Recurse: a project folder may have subfolders, and the flat count would
       # silently under-report the moment one does
       Say "$k -> $dest  ($((Get-ChildItem $dest -File -Recurse).Count) files)"
@@ -82,8 +92,12 @@ try {
       Remove-Item $fresh -Force -EA 0
       Invoke-WebRequest $engineUrl -OutFile $fresh
       $me = Join-Path $PSScriptRoot "pull-context.ps1"
-      if ((Get-Item $fresh).Length -lt 500) {
-        Flag "self-update skipped: fetched script looks truncated"
+      # a script that does not parse never runs a line, so it could neither report
+      # itself nor fetch its own repair
+      $errs = $null
+      [void][System.Management.Automation.Language.Parser]::ParseFile((Get-Item $fresh).FullName, [ref]$null, [ref]$errs)
+      if ((Get-Item $fresh).Length -lt 500 -or $errs.Count -gt 0) {
+        Flag "self-update skipped: fetched script is truncated or does not parse"
       } elseif ((Get-FileHash $fresh).Hash -ne (Get-FileHash $me).Hash) {
         Copy-Item $fresh $me -Force
         # the update lands after this run's work is already done, so the new code
@@ -95,12 +109,15 @@ try {
     }
   }
 
-  Say "OK"
+  if (-not $failed) { Say "OK" }
 }
 catch {
   $failed = $_.Exception.Message
   Flag "FAILED: $failed"
 }
+
+# the download holds the whole data repo, unmapped folders included
+if ($tmp) { Remove-Item $tmp, "$tmp.zip" -Recurse -Force -EA 0 }
 
 # The log records problems only, so a clean run must not touch it at all -- its
 # timestamp is meant to answer "when did this last go wrong", and no file means never.
