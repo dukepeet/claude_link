@@ -36,6 +36,12 @@ its project's files) names the line for the user to delete instead. Follow
 this file meanwhile, as *This file wins* requires, but do not override the
 preference silently: a clash nobody names outlives the thread that noticed it.
 
+**A rule here is written for the kind of case, not the case.** What prompts
+one is specific: a slip, or a ruling on one piece of work. The rule says what
+holds for every case of that kind, as generally as it can and still tell a
+thread what to do. A new case widens the rule that nearly covers it before it
+earns a rule of its own.
+
 ## Every thread
 
 Your project's folder is `contexts/<project>/`, named in the project
@@ -575,3 +581,9 @@ recording is a normal outcome, not a failure to find something.
   to 2026-12-28, one in five removed a name, path or value a search could
   look for, and every hit was a mention still in use. What goes stale does
   not keep its words.
+- A rule for each slip a thread makes: a list of cases is what the next case
+  falls outside. Sorted 2026-12-30, about half of some forty logged slips
+  shared three shapes, a third fell under rules already here, and the rest had
+  been seen in one thread each; those wait for a second sighting.
+- Saying a rule a second time because a thread broke it: the rule was in view
+  when it was broken, and the second wording is a second copy to keep true.
