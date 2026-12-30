@@ -23,7 +23,8 @@ and the token plus machine-specific paths staying on the machine that needs
 them. No repo holds a token.
 
 The two directions authenticate differently. Threads push through a GitHub
-connector in Claude, authorized as your GitHub account. The PC pulls with a
+connector in Claude, authorized as your GitHub account, or with git from a
+clone where the session has a shell (setup, step 6). The PC pulls with a
 fine-grained token that only needs read. Nothing needs a read-write token.
 
 ## Self-update
@@ -98,6 +99,11 @@ Test it before going further: in a chat, enable the connector from the `+`
 menu and ask it to write a file to your data repo. A token that cannot see the
 repo returns 404 rather than a permission error, so a wrong scope looks like a
 wrong repo name.
+
+**Pushing from a clone** is optional and needs no part of the above: a session
+with a shell clones and pushes through Claude's own GitHub connection, which
+you set up in Claude's settings. The protocol prefers it for writing; the
+connector stays the one route a chat without a shell has.
 
 **Scope caveat.** OAuth App authorization is account-wide — the connector can
 reach every repo your GitHub account can, not just the data repo. There is no

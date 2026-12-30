@@ -262,24 +262,39 @@ file that invites editing in place, like a script. Say so when you add one.
 
 ### Pushing
 
+**From a clone where the thread can run git, through the connector where it
+can't.** A clone edits a file in place, so nothing is retyped, and git refuses
+a push that would overwrite another thread's. The connector's tools replace
+whole files, and most of the care below is for what that can break. Reading a
+file or listing a folder is the connector's job either way; a clone is for
+writing, and for searches and history, so take it with its history. It works
+on `main` and never force-pushes.
+
 1. Re-read this file, and list `contexts/<project>/`, in every turn where you
    touch context files — not just the first. A SHA that matches the copy
    already read in this thread counts as the re-read, and a listing of the
-   engine repo's root gives that SHA without fetching the file. Reuse existing
+   engine repo's root gives that SHA without fetching the file. Where it
+   doesn't match, the diff since the version you read is enough. Reuse existing
    filenames exactly; never invent a variant of a name already there. If the
    folder has a `README.md`, read it before adding, moving, or renaming
    anything: that is where the project's own layout rules live.
 
-2. **Fetch before every push.** Re-fetch every existing file you are about to
-   overwrite, in the same turn as the push. `push_files` overwrites whatever is
-   on `main`. No branches, no PRs, so nothing surfaces a conflict and nothing
-   stops you silently clobbering what another thread pushed while your thread
-   was thinking. Project knowledge and a copy you read earlier in the thread do
-   not count: either may already be stale. Send these reads and step 1's as one
-   batch of calls where you know the paths: every round trip re-reads the whole
-   thread, however few calls it carries.
+2. **Fetch before every push**, in the same turn. Project knowledge and a copy
+   you read earlier in the thread do not count: either may already be stale.
+   - *From a clone:* `git fetch` and fast-forward before you edit. If `main`
+     moves before you push, git rejects the push: take the new commits in, read
+     what they changed in your files, then push.
+   - *Through the connector:* re-fetch every existing file you are about to
+     overwrite. `push_files` overwrites whatever is on `main`, and nothing
+     stops you silently clobbering what another thread pushed while yours was
+     thinking.
 
-3. Push full final content. Holding only part of a file, say so and skip it.
+   Send these reads and step 1's as one batch of calls where you know the
+   paths: every round trip re-reads the whole thread, however few calls it
+   carries.
+
+3. Through the connector, push full final content. Holding only part of a
+   file, say so and skip it.
 
 4. **Offer the push immediately; wait to make it.** Every time you write or
    substantially rewrite a context file, say so in the same turn and offer to
@@ -292,9 +307,9 @@ file that invites editing in place, like a script. Say so when you add one.
    the trigger, not the message: a dump is committed like any other push (see
    Commit messages, below), never as `context dump <date>`.
 
-   Once the user has agreed, use `push_files` — one commit, no blob SHA needed
-   for overwrites. A thread holding a fresh clone may commit and push with
-   git instead; the commit rules and the diff read stay the same. Message: a
+   Once the user has agreed, commit and push from the clone, or use
+   `push_files` — one commit, no blob SHA needed for overwrites. The commit
+   rules are the same either way. Message: a
    subject line (see Commit messages, below), then
    one line per fact file the commit changes, naming where the finding behind
    it is. In a project that keeps journals that is the journal entry —
@@ -316,22 +331,25 @@ file that invites editing in place, like a script. Say so when you add one.
    the wrong file went. A file that merely looks stale still gets reported
    rather than removed.
 
-6. **Read the diff after every push.** An overwrite is the whole file retyped
-   from what you read, so a dropped line, a silent reword, or a truncated
-   payload lands looking exactly like a clean push — the tool reports a SHA and
-   a size either way. Call `get_commit` with `detail: "full_patch"` on the
-   commit you just made, and read the patch before you reply. A unified diff
-   costs what changed, not what the file weighs, so this is cheap on a clean
-   push and only gets expensive when something went wrong. Clean diff — only
-   the hunks you intended — say so. Unexpected hunks: name them, and ask the
-   user to revert in GitHub, then take the edit in the web editor or hand the
-   file over — to the project's local folder, or as a file for the user — for
-   the sync script to commit. A push that fails outright goes the same way.
-   Never re-push a correction on your own initiative: a second hand-copy can
-   fail the way the first one did, and the log carries both. On the user's
-   word, push it once, diff read as usual. A hand-copy's slips are small and
-   silent — a doubled letter in a repeated accented word — so the diff is read,
-   not skimmed.
+6. **Read the diff after every push** — or, from a clone, before it.
+   - *From a clone:* read `git diff origin/main` before pushing, so a hunk you
+     didn't intend is fixed before it lands. Afterwards, check that
+     `origin/main` is your commit.
+   - *Through the connector:* an overwrite is the whole file retyped from what
+     you read, so a dropped line, a silent reword, or a truncated payload lands
+     looking exactly like a clean push — the tool reports a SHA and a size
+     either way. Call `get_commit` with `detail: "full_patch"` on the commit
+     you just made, and read the patch before you reply. A hand-copy's slips
+     are small and silent — a doubled letter in a repeated accented word — so
+     the diff is read, not skimmed.
+
+   Clean diff — only the hunks you intended — say so. Unexpected hunks that
+   landed: name them, and never push a correction on your own initiative. On
+   the user's word, a thread with a clone reverts or corrects there; one
+   without asks the user to revert in GitHub, then take the edit in the web
+   editor or hand the file over — to the project's local folder, or as a file
+   for the user — for the sync script to commit, or pushes it once more if they
+   say so, diff read as usual. A push that fails outright goes the same way.
 
 7. Reply with paths written, flagging any that already existed.
 
@@ -358,14 +376,15 @@ Two types always get a commit of their own:
 
 - `delete` — removes a file, with the reason step 5 asks for in the subject:
   `delete: claude-session-settings.md — superseded by engine copy`.
-  `push_files` cannot delete, so this is a `delete_file` commit, one per file.
-- `move` — renames or relocates a file, naming both paths. Ask the user to
-  do it in GitHub's web editor, and give them the subject to use: there it
-  is one server-side commit that git shows as a rename, at any file size.
-  Through the tool it is a whole-file re-push plus a `delete` naming the new
-  path — two commits, history split between them — so do that only when the
-  user asks. Either way, content changes go in a separate commit, where they
-  show as a diff.
+  From a clone, `git rm`, with files that go for the same reason in one commit;
+  through the connector, a `delete_file` commit, one per file.
+- `move` — renames or relocates a file, naming both paths. From a clone,
+  `git mv`: one commit that git shows as a rename, at any file size. A thread
+  that can't hold a clone asks the user to do it in GitHub's web editor, and
+  gives them the subject to use. Through the connector it is a whole-file
+  re-push plus a `delete` naming the new path — two commits, history split
+  between them — so do that only when the user asks. Either way, content
+  changes go in a separate commit, where they show as a diff.
 
 Everything else takes the first type that applies:
 
@@ -503,6 +522,8 @@ recording is a normal outcome, not a failure to find something.
 
 ## Rejected
 
+- Retiring the connector for clones: a thread with no shell has nothing
+  else, and it reads one file in one call.
 - Chats outside any project as the default, so one thread reads and
   writes every folder: any thread can already read every folder and
   offer edits to it.
