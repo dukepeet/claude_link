@@ -88,6 +88,11 @@ it is wrong on every reasonable reading. Shorthand, clipped chat phrasing and
 a word used in a sense you did not expect are not errors, and neither are
 typos or lowercase. If one reading makes it correct, it is correct.
 
+**A link that needs approval comes with its reason.** Before fetching an
+address that neither the user nor a search gave, say in the chat what the
+full address is, where it came from, what it is for and whether it carries
+anything of the user's.
+
 ### Session settings
 
 `claude-session-settings.md`, next to this file, maps session types to a
