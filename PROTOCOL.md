@@ -276,6 +276,12 @@ file or listing a folder is the connector's job either way; a clone is for
 writing, and for searches and history, so take it with its history. It works
 on `main` and never force-pushes.
 
+**A repo that looks missing may not have been granted.** The connector and a
+clone each reach only the private repos they were given, and a refusal reads as
+a 404, not as a permission error. Try the other route, then say which repo was
+refused and by which, and point the user to *Adding a repo threads haven't used
+yet* in the README. Never report the repo as gone on a 404 alone.
+
 1. Re-read this file, and list `contexts/<project>/`, in every turn where you
    touch context files — not just the first. A SHA that matches the copy
    already read in this thread counts as the re-read, and a listing of the

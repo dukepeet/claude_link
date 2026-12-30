@@ -82,27 +82,36 @@ locally. Set `engineUrl` here too if you want anything other than the default.
 `OK`.
 
 **6. Connect Claude to GitHub.** Threads reach the data repo through a custom
-connector pointed at GitHub's remote MCP server. It authenticates with a GitHub
-OAuth App you create — GitHub's server does not support dynamic client
-registration, so leaving the OAuth fields blank fails.
+connector pointed at GitHub's remote MCP server. It signs in through a GitHub
+App you create: the address below needs one of your own, so leaving the OAuth
+fields blank fails.
 
-On GitHub, Settings → Developer settings → **OAuth Apps** → New OAuth App.
-Not GitHub Apps; they sit next to each other and use an install flow this does
-not complete. Homepage URL can be anything. Authorization callback URL must be
-exactly:
+On GitHub, Settings → Developer settings → **GitHub Apps** → New GitHub App.
+Not OAuth Apps; they sit next to each other, and one of those reaches every
+repo your account can. Name and homepage URL can be anything. Leave the rest
+as it is, except:
 
-    https://claude.ai/api/mcp/auth_callback
+- **Redirect URI** (GitHub's docs call it the callback URL), exactly:
 
-Register it, copy the Client ID, generate a client secret and copy that too —
-it is shown once.
+      https://claude.ai/api/mcp/auth_callback
+
+- **Webhook → Active**: off.
+- **Repository permissions → Contents**: read and write.
+
+Create it, copy the Client ID, and generate a client secret and copy that too —
+it is shown once. Then **Install App**, on your own account, with **Only select
+repositories**: the data repo, and any other repo you want threads to work in
+from a chat.
 
 In Claude, Customize → Connectors → Add custom connector. URL:
 
     https://api.githubcopilot.com/mcp/x/repos
 
 The `/x/repos` path selects the repository toolset. Put the Client ID and
-secret in Advanced settings, save, then Connect and authorize. Connectors can
-only be added from a browser, not the mobile app.
+secret in as the connector's own OAuth client (under Advanced settings, where
+the dialog has them), save, then Connect and authorize. Connectors can only be
+added from a browser, not the mobile app. Claude takes one connector per URL
+and can't change its sign-in details later: to replace one, remove it first.
 
 Test it before going further: in a chat, enable the connector from the `+`
 menu and ask it to write a file to your data repo. A token that cannot see the
@@ -114,13 +123,10 @@ with a shell clones and pushes through Claude's own GitHub connection, which
 you set up in Claude's settings. The protocol prefers it for writing; the
 connector stays the one route a chat without a shell has.
 
-**Scope caveat.** OAuth App authorization is account-wide — the connector can
-reach every repo your GitHub account can, not just the data repo. There is no
-per-repo OAuth App. To contain it, authorize the connector as a separate GitHub
-account that is a collaborator on the data repo and nothing else; account-wide
-scope stops mattering when the account reaches one repo. GitHub permits one
-free machine account per person. Otherwise, blocking individual tools under
-Customize → Connectors limits what the connector can do, though not where.
+**What the connector can reach**, beyond reading what is public anyway, is the
+repos the app is installed on, and in them only files and history: it was given
+no permission to delete a repo or change its settings. Blocking individual
+tools under Customize → Connectors narrows it further.
 
 **7. Point Claude at the protocol.** Once, in your account-wide instructions:
 
@@ -187,6 +193,17 @@ On-logon is a deliberate choice, not a limitation. Threads with desktop access
 write to the drive themselves; threads without it are the only ones that need
 the pull, and next logon is soon enough. Use `/sc daily` or anything else
 `schtasks` accepts if that suits you better.
+
+### Adding a repo threads haven't used yet
+
+A new repo is in neither list below until you add it, and a thread that tries
+it gets a 404, as if it did not exist. On GitHub, Settings → Applications →
+Installed GitHub Apps, then **Configure**, and pick it under Repository access:
+
+- on **the app from step 6**, for the connector;
+- on **Claude**, for threads that push from a clone.
+
+An app set to *All repositories* has it already.
 
 ### Adding a project
 
