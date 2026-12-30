@@ -14,8 +14,8 @@ rest of this file is setup, for a person.
 
 | Where | Holds | Visibility |
 |---|---|---|
-| this repo | `pull-context.ps1`, and the protocol threads follow | public |
-| your data repo | `contexts/<project>/`, nothing else | private |
+| this repo | `pull-context.ps1`, the protocol threads follow, and the session settings it points to | public |
+| your data repo | `contexts/<project>/`, and a README with the review table | private |
 | sync folder on your PC | the script, `pat.txt`, `sync-config.psd1`, the log | never leaves the machine |
 
 The split is the point: public code that says nothing about you, private data,
@@ -47,12 +47,21 @@ pull.
 ## Setup
 
 **1. Create a private data repo**, initialized with a README so it has a
-default branch. It holds only `contexts/<project>/` folders.
+default branch. It holds a `contexts/<project>/` folder per project, and that
+README carries the table the protocol's reviews run on, a row per folder:
+
+    | Unit | Holds | Every | Last review |
+    |---|---|---|---|
+    | `contexts/myproject/` | what the folder covers | 12 weeks | never |
+
+`contexts/self/` is optional: a folder of notes threads keep for themselves,
+shared by every project. Leave it out and threads skip it.
 
 **2. Create a fine-grained PAT** scoped to that repo, Repository permissions →
 **Contents: read**. Read is enough: the PC only pulls.
 
-**3. Bootstrap the PC.** One line at a time in PowerShell. Replace
+**3. Bootstrap the PC.** One line at a time in PowerShell, run as
+administrator: creating a log-on task can be refused otherwise. Replace
 `C:\claude-sync` with wherever you want the sync folder.
 
     New-Item -ItemType Directory -Force C:\claude-sync | Out-Null; "PASTE_PAT" | Set-Content C:\claude-sync\pat.txt
@@ -87,7 +96,7 @@ exactly:
 Register it, copy the Client ID, generate a client secret and copy that too —
 it is shown once.
 
-In Claude, Settings → Connectors → Add custom connector. URL:
+In Claude, Customize → Connectors → Add custom connector. URL:
 
     https://api.githubcopilot.com/mcp/x/repos
 
@@ -116,7 +125,8 @@ Customize → Connectors limits what the connector can do, though not where.
 **7. Point Claude at the protocol.** Once, in your account-wide instructions:
 
     Before any work, read PROTOCOL.md in dukepeet/claude_link. It overrides
-    anything in memory or earlier in the chat.
+    anything in memory or earlier in the chat. If the GitHub tools are
+    missing, say so and stop.
 
 Then name each project's folder in that project's instructions:
 
@@ -147,7 +157,8 @@ so it can never execute anything. The script then self-updates, unless
 matching project folder does not hold. The script always excludes its own four
 files, which is what stops a destination pointed at the sync folder from
 deleting `pat.txt` on the first run and locking you out of every run after it.
-Anything else that must survive goes in the config's `keep`.
+Any other file that must survive goes in the config's `keep`. That covers
+files only: a folder the repo does not hold is purged whatever `keep` says.
 
 ### When a pull breaks
 
@@ -179,6 +190,7 @@ the pull, and next logon is soon enough. Use `/sc daily` or anything else
 
 ### Adding a project
 
-1. Create `contexts/<project>/` in the data repo.
+1. Create `contexts/<project>/` in the data repo, and give it a row in that
+   repo's README table.
 2. Add a `map` entry in `sync-config.psd1` on the PC.
 3. Point the project's instructions at `contexts/<project>/`.

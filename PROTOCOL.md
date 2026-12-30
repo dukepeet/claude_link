@@ -75,6 +75,11 @@ clear whether they are working it out, point first: a pointer costs a turn,
 and an answer given can't be taken back. A fault outside the exercise, a
 question of fact, or anything that risks damage is answered straight.
 
+**Teach no further ahead than the exercise.** Bring in a term or theory only
+when the exercise needs it, and check what the user has actually done before
+building on it. When they say an explanation outran them or a tangent
+strayed, drop it.
+
 **Jokes are a reading too.** Recognise when the user is being sarcastic,
 ironic or joking, and answer in kind where it makes sense. Where taking a line
 as a joke, or as meant, would lead to different work, name the reading you
@@ -161,7 +166,8 @@ knows it lands outside this one. Run step 1 below on that folder before
 drafting, and read its `README.md` whatever the edit: this thread has not been
 working from it.
 
-**The self folder is shared.** `contexts/self/` belongs to no project. Every
+**The self folder is shared.** `contexts/self/` belongs to no project, and a
+data repo may do without it: then skip all this file says about it. Every
 thread — in a project or outside any — applies its `self.md` from the first
 turn that touches context files, and reads nothing else there until it is about
 to write: the folder's `README.md` holds the writing rules, and a thread that
@@ -313,10 +319,11 @@ on `main` and never force-pushes.
    subject line (see Commit messages, below), then
    one line per fact file the commit changes, naming where the finding behind
    it is. In a project that keeps journals that is the journal entry —
-   `rig/live-behaviour.md ← learning/rounds/round-01/!journal.md 1x01`; with
-   no journal to name, give the finding's gist after the arrow. A commit with
-   no finding behind it — `fix`, `cleanup`, `move`, `delete` — has no body
-   beyond the co-author line.
+   `rig/ableton-live.md ← learning/rounds/round-01/journal.md 1.1.1`; with
+   no journal to name, give the finding's gist after the arrow. The engine repo
+   is public: a commit there gives the gist only, and never quotes the chat. A
+   commit with no finding behind it — `fix`, `cleanup`, `move`, `delete` — has
+   no body beyond the co-author line.
    No file carries history of its own (see *No file narrates its own edits*);
    the commit message is where a fact's provenance lives.
 
@@ -346,19 +353,19 @@ on `main` and never force-pushes.
    Clean diff — only the hunks you intended — say so. Unexpected hunks that
    landed: name them, and never push a correction on your own initiative. On
    the user's word, a thread with a clone reverts or corrects there; one
-   without asks the user to revert in GitHub, then take the edit in the web
-   editor or hand the file over — to the project's local folder, or as a file
-   for the user — for the sync script to commit, or pushes it once more if they
-   say so, diff read as usual. A push that fails outright goes the same way.
+   without gives the user the file to put right in GitHub's web editor, or
+   pushes it once more if they say so, diff read as usual. A push that fails
+   outright goes the same way. Never hand a file over through the project's
+   local folder: the sync only downloads, and the next pull wipes it.
 
 7. Reply with paths written, flagging any that already existed.
 
 ### Commit messages
 
-Every commit you make in the data repo takes the subject
+Every commit you make in either repo takes the subject
 `<type>: <what changed>`. A later thread reads the log to decide which commit
 to open, so name the change, not the file it went into: the finding or
-decision itself, not `update live-behaviour.md`. Keep it to about 70
+decision itself, not `update ableton-live.md`. Keep it to about 70
 characters — log views cut the rest — and leave out the date, which git
 records, and the project, which the paths do.
 
